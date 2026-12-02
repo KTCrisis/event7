@@ -1,0 +1,36 @@
+# === Core ===
+fastapi==0.163.*
+uvicorn[standard]==0.54.*
+pydantic==2.14.*
+pydantic-settings==2.16.*
+
+# === Database & Cache ===
+supabase==2.13.*
+redis==5.2.*
+
+# === HTTP Client (pour les providers) ===
+httpx==0.28.*
+
+# === Security ===
+cryptography==50.*
+
+# === Schema handling ===
+fastavro==1.10.*       # Avro parsing & validation
+jsonschema==4.23.*     # JSON Schema validation
+protobuf>=5.0,<6.0     # Protobuf schema support
+
+# === AsyncAPI ===
+pyyaml==6.0.*
+
+# === Dev & Testing ===
+pytest==9.0.*
+pytest-asyncio==1.5.*
+pytest-cov==7.*
+ruff==0.9.*            # Linter + formatter
+pre-commit==4.1.*
+requests==2.33.*       # scripts/seed_*.py
+
+# === Utilities ===
+loguru==0.7.*
+python-dotenv==1.2.*
+PyJWT[crypto]==2.15.*

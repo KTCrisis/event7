@@ -1,0 +1,27 @@
+[project]
+name = "event7"
+version = "0.1.0"
+description = "Universal Schema Registry Governance Platform"
+requires-python = ">=3.12"
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "N", "W", "UP"]
+ignore = ["E501"]
+
+# Late imports on purpose: routers after app creation (they import app.main),
+# app.main pre-patched before app imports in tests, load_dotenv before imports in scripts.
+[tool.ruff.lint.per-file-ignores]
+"app/main.py" = ["E402"]
+"tests/*" = ["E402"]
+"scripts/*" = ["E402"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["app"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"

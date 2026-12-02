@@ -1,0 +1,56 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+.venv/
+venv/
+*.egg
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# IDE
+.vscode/
+.idea/
+*.swp
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Docker
+redis_data/
+postgres_data/
+
+# Node (frontend)
+node_modules/
+.next/
+out/
+*.tsbuildinfo
+
+# Cloudflare / OpenNext
+.open-next/
+.wrangler/
+
+#supabase sql
+bootstrap.sql
+
+# Testing
+.coverage
+htmlcov/
+.pytest_cache/
+
+# Logs
+*.log
+
+# Dev scripts
+setup.sh
+dev_dashboard.jsx
+
+# Claude Code
+CLAUDE.md
+.claude/

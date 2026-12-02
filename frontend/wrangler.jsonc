@@ -1,0 +1,24 @@
+// Cloudflare Workers deployment of the event7 frontend (OpenNext).
+//
+// Deployment = git push: Workers Builds is connected to the repo and runs
+//   build:  npm run cf:build
+//   deploy: npx wrangler deploy
+// NEXT_PUBLIC_* are inlined by `next build`: they live in the Worker's BUILD
+// variables (dashboard > Settings > Build), never here. A local build reads
+// .env.local, which points at a local backend: do not deploy that bundle.
+//
+// The Worker is named event7-web, not event7: a Pages project called event7
+// still exists, and `wrangler deploy` against a Pages name corrupts it.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "event7-web",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2025-09-01",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": { "directory": ".open-next/assets", "binding": "ASSETS" },
+  "observability": { "enabled": true },
+  "workers_dev": true,
+  "preview_urls": false,
+  // Public address. workers.dev stays on as a fallback URL.
+  "routes": [{ "pattern": "event7.flux7.art", "custom_domain": true }]
+}
