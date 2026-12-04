@@ -1,5 +1,6 @@
 # === Core ===
 fastapi==0.163.*
+opentelemetry-api<1.46   # 1.46 changed _logs.get_logger(); FastAPI 0.163 native telemetry crashes on every request
 uvicorn[standard]==0.54.*
 pydantic==2.14.*
 pydantic-settings==2.16.*
